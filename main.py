@@ -4,7 +4,10 @@
 import os
 from pathlib import Path
 
-ENTRY = "Sorry I'm late: I followed my dreams and they took the scenic route to work."
+ENTRY = (
+    "Sorry I'm late: my neighbor's cat was asleep on my car, "
+    "and I refuse to be the villain in its day."
+)
 
 
 def main() -> None:
@@ -12,8 +15,6 @@ def main() -> None:
         raise ValueError(f"ENTRY must be 1-140 characters, got {len(ENTRY)}")
     if "\n" in ENTRY or "\r" in ENTRY:
         raise ValueError("ENTRY must be a single line")
-    if "#" in ENTRY:
-        raise ValueError("ENTRY must not contain a hashtag")
 
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
